@@ -23,6 +23,10 @@ export default {
         default: p[1]
       };
     }
+    //absteigend nach Länge sortieren:
+    params.sort((a,b)=>{
+      return b.name.length-a.name.length;
+    });
     
     let customTag={
       name,
@@ -32,19 +36,20 @@ export default {
       treeNode,
       createFromHtml: function(tag,code,scope){
         let {props,pt}=getPropsPT(tag,code,this.props,scope);
-        console.log("create custom props",props);
         let newCode="";
         pushLayerToScope(scope,{
-          customTag: tag
+          customTag: tag,
+          params: props
         });
         let child=this.treeNode.firstChild;
         while(child){
           newCode+=parseNode(code,child,scope);
           child=child.nextSibling;
         }
-        for(let a in props){
+        for(let i=0;i<this.params.length;i++){
+          let a=this.params[i].name;
           let p=props[a];
-          let re=new RegExp("params."+a+"\\b","g");
+          let re=new RegExp("params."+a,"g");
           newCode=newCode.replace(re,p);
         }
         return newCode;

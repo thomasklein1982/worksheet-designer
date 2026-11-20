@@ -24,4 +24,7 @@ export default class Asset{
     this.mime=obj.mime;
     this.fileExtension=obj.fileExtension;
   }
+  isFont(){
+    return this.fileExtension==="ttf";
+  }
 }

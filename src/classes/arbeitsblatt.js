@@ -69,6 +69,13 @@ export default class Arbeitsblatt{
   }
   
   getFullHtmlCode(production){
+    let style="";
+    for(let i=0;i<this.assets.length;i++){
+      let a=this.assets[i];
+      if(a.isFont()){
+        style+="@font-face{name: "+a.name+"; font-family: url("+a.dataURL+")}\n";
+      }
+    }
     let code="";
     if(production){
       code+=`<div class='no-print'>
@@ -82,6 +89,7 @@ export default class Arbeitsblatt{
     <meta charset="UTF-8"></meta>
     ${window.additionalCode}
     <style>
+      ${style}
       .papier{
         width: ${app.setupData.width}cm;
         height: ${app.setupData.height}cm;

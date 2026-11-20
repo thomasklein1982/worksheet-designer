@@ -211,6 +211,38 @@ const abHtml=html({
       },
       globalAttrs: false,
       children: null
+    },
+    def: {
+      attrs: {
+        name: ["tag"],
+        params: ["x=5,y=6"],
+      },
+      globalAttrs: false
+    },
+    if: {
+      attrs: {
+        cond: ["1<2"],
+      },
+      globalAttrs: false
+    },
+    else: {
+      attrs: {
+        
+      },
+      globalAttrs: false
+    },
+    elseif: {
+      attrs: {
+        cond: ["1<2"],
+      },
+      globalAttrs: false
+    },
+    loop: {
+      attrs: {
+        for: ["(a,i) in $.array"],
+        //until: ["$.a>2"]
+      },
+      globalAttrs: false
     }
   }
 });

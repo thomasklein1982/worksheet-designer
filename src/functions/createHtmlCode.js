@@ -327,7 +327,7 @@ export function parseNode(code,node,scope,forceTemplateRendering){
       }else if(openTagCode.ifelse){
         for(let i=0;i<openTagCode.ifs.length;i++){
           let data=openTagCode.ifs[i];
-          let res=runCodeWithScope(data.cond);
+          let res=runCodeWithScope(data.cond,scope);
           if(res){
             let n=getFirstHtmlChild(data.node);
             if(n) newCode+=parseNode(code,n,scope);
@@ -427,8 +427,14 @@ export function getFirstHtmlChild(node,code){
   return content;
 }
 
-export function runCodeWithScope(code){
-  return window.eval("let scope=window.scope; let $=window.$;\n"+code+";");
+export function runCodeWithScope(code,scope){
+  let params=getFromScope(scope,"params");
+  let newCode="let scope=window.scope; let $=window.$;\n";
+  if(params){
+    newCode+="window.params="+JSON.stringify(params)+";\n";
+  }
+  newCode+=code+";"
+  return window.eval(newCode);
 }
 
 export function pushLayerToScope(scope, layer){
@@ -474,7 +480,7 @@ export function interpolateText(text,scope){
     if(it){
       it=replaceScopeVariables(it,scope);
       try{
-        let val=runCodeWithScope(it);
+        let val=runCodeWithScope(it,scope);
         newText+=val;
       }catch(e){
         newText+="<span id='interpolate-"+scope.interpolates.length+"'></span>";

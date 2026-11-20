@@ -2,6 +2,7 @@
   <div style="border: 1pt solid black; overflow: auto">
     {{ asset.name }}
     <img v-if="isImage" :src="asset.dataURL" style="max-width: 100px; max-height: 100px"/>
+    <span v-else if="isFont">(Schriftart)</span>
     <div>
       <button @click="download">💾</button>
       <button @click="remove">🗑</button>
@@ -20,6 +21,9 @@ export default{
   computed: {
     isImage(){
       return this.asset.mime.startsWith("image");
+    },
+    isFont(){
+      return this.asset.isFont();
     }
   },
   data(){

@@ -2,11 +2,15 @@ import { getFromScope, setInScope, getPropsPT, runCodeWithScope } from "../funct
 
 export default {
   props: {
-    for: String
+    for: String,
+    until: String
   },
-  create(forv, pt,scope){
+  create(forv, until,pt,scope){
     let close=null;
     let open;
+    if(!forv){
+      throw "Kein for-Attribut in loop vorhanden"
+    }
     let posIn=forv.indexOf(" in ");
     if(posIn<0){
       throw "'in' fehlt in for-Attribut";
@@ -14,7 +18,7 @@ export default {
     let a=forv.substring(0,posIn).trim();
     let src=forv.substring(posIn+4).trim();
     if(/^\d+$/.test(src)) src=src*1;
-    else src=runCodeWithScope(src);
+    else src=runCodeWithScope(src, scope);
     let value,index;
     if(a.startsWith("(")){
       if(!a.endsWith(")")) throw "')' fehlt in for-Attribut";
@@ -37,6 +41,6 @@ export default {
   },
   createFromHtml(node,nodeCode,scope){
     let {props,pt}=getPropsPT(node,nodeCode,this.props,scope);
-    return this.create(props.for,pt,scope);
+    return this.create(props.for,props.until, pt,scope);
   }
 }
