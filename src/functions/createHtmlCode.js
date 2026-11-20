@@ -7,6 +7,7 @@ import bild from "../ab-components/bild";
 import box from "../ab-components/box";
 import codebox from "../ab-components/codebox";
 import daneben from "../ab-components/daneben";
+import def from "../ab-components/def";
 import formel from "../ab-components/formel-not-used";
 import fragment from "../ab-components/fragment";
 import fusszeile from "../ab-components/fusszeile";
@@ -42,7 +43,7 @@ import weblink from "../ab-components/weblink";
 import zentriert from "../ab-components/zentriert";
 
 let SpecialTags={
-  arbeitsblatt, aufgabe, abc, grafik, karopapier, kreis, seite, ksystem, bild, fusszeile, box, abstand, kopfzeile, punkte, punkt, loop, "if": ifelse, setup, titel, "mathe-trainer": matheTrainer, fragment, weblink, hessenkasten, daneben, zentriert, punkt, kurve, pfeil, "titel-klausur": titelKlausur, punktspiegel, notenspiegel, achse, linien, rechts, jframe, jlabel, jbutton, jtextfield, jpanel, material, jprompt, codebox
+  arbeitsblatt, aufgabe, abc, grafik, karopapier, kreis, seite, ksystem, bild, fusszeile, box, abstand, kopfzeile, punkte, punkt, loop, "if": ifelse, setup, titel, "mathe-trainer": matheTrainer, fragment, weblink, hessenkasten, daneben, zentriert, punkt, kurve, pfeil, "titel-klausur": titelKlausur, punktspiegel, notenspiegel, achse, linien, rechts, jframe, jlabel, jbutton, jtextfield, jpanel, material, jprompt, codebox, def
 };
 let IgnoreTags={
   "elseif": true, "else": true
@@ -100,6 +101,9 @@ export default function createFullHtmlCode(ab,code,tree){
     },
     setup: {
       aufgabe: null
+    },
+    customTags: {
+
     },
     code
   };
@@ -244,9 +248,18 @@ export function parseNode(code,node,scope,forceTemplateRendering){
         }
       }
       newCode+=tagCode;
+    }else if(name==="slot"){
+      let customTag=getFromScope(scope,"customTag");
+      let c="";
+      let child=customTag.firstChild;
+      while(child){
+        c+=parseNode(code,child,scope);
+        child=child.nextSibling;
+      }
+      newCode=c;
+      goOn=false;
     }else if(name in SpecialTags){
       let st=SpecialTags[name];
-      let tagCode=code.substring(tag.from,tag.to);
       if(st.isTemplate && !forceTemplateRendering){
         let name=st.createFromHtml(tag,code,scope,true);
         scope.templates[name]={
@@ -263,9 +276,15 @@ export function parseNode(code,node,scope,forceTemplateRendering){
     }else if(name in IgnoreTags){
       return "";
     }else{
-      openTagCode=code.substring(openTag.from,openTag.to);
-      if(closeTag){
-        closeTagCode=code.substring(closeTag.from,closeTag.to);
+      let customTag=scope.customTags[name.toLowerCase()];
+      if(customTag){
+        newCode=customTag.createFromHtml(tag,code,scope);
+        goOn=false;
+      }else{
+        openTagCode=code.substring(openTag.from,openTag.to);
+        if(closeTag){
+          closeTagCode=code.substring(closeTag.from,closeTag.to);
+        }
       }
     }
     if(!openTagCode) goOn=false;
