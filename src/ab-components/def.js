@@ -8,25 +8,27 @@ export default {
   },
   create(name, params,style,treeNode,pt,scope){
     name=name.toLowerCase();
-    let s=params.split(",");
-    params=[];
     let props={};
-    for(let i=0;i<s.length;i++){
-      let p=s[i].split("=");
-      let pname=p[0].toLowerCase();
-      params.push({
-        name: pname,
-        default: p[1]
+    if(params){
+      let s=params.split(",");
+      params=[];
+      for(let i=0;i<s.length;i++){
+        let p=s[i].split("=");
+        let pname=p[0].toLowerCase();
+        params.push({
+          name: pname,
+          default: p[1]
+        });
+        props[pname]={
+          type: String,
+          default: p[1]
+        };
+      }
+      //absteigend nach Länge sortieren:
+      params.sort((a,b)=>{
+        return b.name.length-a.name.length;
       });
-      props[pname]={
-        type: String,
-        default: p[1]
-      };
     }
-    //absteigend nach Länge sortieren:
-    params.sort((a,b)=>{
-      return b.name.length-a.name.length;
-    });
     
     let customTag={
       name,
@@ -46,11 +48,13 @@ export default {
           newCode+=parseNode(code,child,scope);
           child=child.nextSibling;
         }
-        for(let i=0;i<this.params.length;i++){
-          let a=this.params[i].name;
-          let p=props[a];
-          let re=new RegExp("params."+a,"g");
-          newCode=newCode.replace(re,p);
+        if(this.params){
+          for(let i=0;i<this.params.length;i++){
+            let a=this.params[i].name;
+            let p=props[a];
+            let re=new RegExp("params."+a,"g");
+            newCode=newCode.replace(re,p);
+          }
         }
         return newCode;
       }

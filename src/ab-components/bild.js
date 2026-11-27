@@ -1,3 +1,5 @@
+
+import { getGlobalAssetByName } from "../App.vue";
 import { getFromScope, setInScope, getPropsPT } from "../functions/createHtmlCode"
 
 export default {
@@ -18,6 +20,10 @@ export default {
     let url=datei;
     let asset=scope.ab.getAssetByName(url);
     if(asset) url=asset.dataURL;
+    else{
+      asset=getGlobalAssetByName(url);
+      if(asset) url=asset.dataURL;
+    }
     let css="";
     if(breite){
       css="width: "+breite+";";

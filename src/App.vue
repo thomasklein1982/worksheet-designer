@@ -12,9 +12,23 @@ import {version} from "../package.json";
 import sleep from './functions/sleep.js';
 import localforage from 'localforage';
 import {toCanvas, toJpeg, toPixelData, toPng} from 'html-to-image';
+import Asset from './classes/asset.js';
 
 const KEY_ABS="worksheet-designer-abs";
 const KEY_FRAGMENTS="worksheet-designer-fragments";
+const KEY_GLOBAL_ASSETS="worksheet-designer-global-assets"
+
+const globalAssets=[];
+
+export function getGlobalAssetByName(name){
+  for(let i=0;i<globalAssets.length;i++){
+    let a=globalAssets[i];
+    if(a.name===name){
+      return a;
+    }
+  }
+  return null;
+}
 
 export default{
   components: {
@@ -28,6 +42,7 @@ export default{
   data(){
     return {
       abs: [],
+      globalAssets: globalAssets,
       fragments: [],
       cmInPx: 1,
       version: version,
@@ -58,24 +73,41 @@ export default{
       }
       localforage.setItem(KEY_ABS,JSON.stringify(abs));
     },
+    saveGlobalAssetsLocally(){
+      let assets=[];
+      for(let i=0;i<this.globalAssets.length;i++){
+        assets.push(this.globalAssets[i].getSaveObject());
+      }
+      localforage.setItem(KEY_GLOBAL_ASSETS,JSON.stringify(assets));
+    },
     saveLocally(){
       this.saveABsLocally();
       this.saveFragmentsLocally();
+      this.saveGlobalAssetsLocally();
     },
     async loadLocally(){
+      let globalAssets=await localforage.getItem(KEY_GLOBAL_ASSETS);
+      while(this.globalAssets.length>0) this.globalAssets.pop();
+      if(globalAssets){
+        globalAssets=JSON.parse(globalAssets);
+        for(let i=0;i<globalAssets.length;i++){
+          let a=Asset.createFromSaveObject(globalAssets[i]);
+          this.globalAssets.push(a);
+        }
+      }
+      this.fragments=[];
       let fragments=await localforage.getItem(KEY_FRAGMENTS);
       if(fragments){
         fragments=JSON.parse(fragments);
-        this.fragments=[];
         for(let i=0;i<fragments.length;i++){
           let f=Arbeitsblatt.createFromSaveObject(fragments[i]);
           this.fragments.push(f);
         }
       }
       let abs=await localforage.getItem(KEY_ABS);
+      this.abs=[];
       if(!abs) return;
       abs=JSON.parse(abs);
-      this.abs=[];
       for(let i=0;i<abs.length;i++){
         let ab=Arbeitsblatt.createFromSaveObject(abs[i]);
         this.abs.push(ab);

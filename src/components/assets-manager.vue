@@ -4,9 +4,10 @@
       <h1>Assets für {{ ab.name }}</h1>
     </template>
     <template #content>
+      <div><button :class="local? 'selected': ''" @click="local=true">Lokal</button><button :class="!local? 'selected': ''" @click="local=false">Global</button></div>
       <template v-if="ab">
         <AssetItem 
-          v-for="(a,i) in ab.assets" 
+          v-for="(a,i) in assets" 
           :asset="a"
           @remove="removeAssetAt(i)"
         />
@@ -32,14 +33,24 @@ export default{
   },
   data(){
     return {
-      ab: null
+      ab: null,
+      local: true
+    }
+  },
+  computed: {
+    assets(){
+      if(this.local){
+        return this.ab.assets;
+      }else{
+        return this.$root.globalAssets;
+      }
     }
   },
   methods: {
     removeAssetAt(index){
-      let a=confirm("Willst du das Asset '"+this.ab.assets[index].name+"' wirklich löschen?");
+      let a=confirm("Willst du das Asset '"+this.assets[index].name+"' wirklich löschen?");
       if(!a) return;
-      this.ab.removeAssetAt(index);
+      this.assets.splice(index,1);
     },
     async uploadAsset(){
       let files=await upload({multi: true, dataURL: true});
@@ -52,7 +63,7 @@ export default{
         let ext=name.substring(pos+1);
         name=name.substring(0,pos);
         let a=new Asset(name,f.code,f.mime,ext);
-        this.ab.addAsset(a);
+        this.assets.push(a);
       }
     },
     open(ab){

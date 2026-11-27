@@ -147,15 +147,6 @@ body{
   padding-bottom: 0.5cm;
 }
 
-/* .kopfzeile>*:nth-child(1), .fusszeile>*:nth-child(1){
-  
-}
-.kopfzeile>*:nth-child(2), .fusszeile>*:nth-child(2){
-  justify-self: center;
-}
-.kopfzeile>*:nth-child(3), .fusszeile>*:nth-child(3){
-  justify-self: right;
-} */
 
 .aufgabennummer{
   /* border: 1pt solid black; */
@@ -336,7 +327,7 @@ table{
 }
 
 .codebox-numbers,.codebox-code{
-  white-space: pre;
+  white-space: pre-wrap;
   font-family: monospace;
   field-sizing: content;
   color: black;
@@ -354,4 +345,41 @@ table{
   flex: 1;
   padding-left: 0.5rem;
   
+}
+
+.titel,.titel-klausur-titel{
+  margin-top: 0;
+  font-size: 150%;
+}
+
+.wertetabelle tr:first-child>th,.wertetabelle tr:first-child>td{
+  border-top: none;
+}
+
+.wertetabelle tr:last-child>th,.wertetabelle tr:last-child>td{
+  border-bottom: none;
+}
+
+.wertetabelle tr>th:first-child,.wertetabelle tr>td:first-child{
+  border-left: none;
+}
+
+.wertetabelle tr>th:last-child,.wertetabelle tr>td:last-child{
+  border-right: none;
+}
+
+.wertetabelle tr>th,.wertetabelle tr>td{
+  border: 1pt solid black;
+  padding: 0.1em;
+  text-align: center;
+  padding: 0.5ex;
+}
+.wertetabelle-h th,.wertetabelle-h td, .tabelle th, .tabelle td{
+  border: 1pt solid black;
+  padding: 0.1em;
+  text-align: center;
+  padding: 0.5ex;
+}
+.wertetabelle th,.wertetabelle td{
+  min-width: 4ex;
 }

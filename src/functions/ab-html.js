@@ -38,6 +38,22 @@ const abHtml=html({
       globalAttrs: false,
       children: []
     },
+    kopfzeile: {
+      attrs: {
+        "links": ["true","false"],
+        rechts: ["true","false"],
+
+      },
+      globalAttrs: false
+    },
+    fusszeile: {
+      attrs: {
+        "links": ["true","false"],
+        rechts: ["true","false"],
+
+      },
+      globalAttrs: false
+    },
     "abstand": {
       attrs: {
         "x": ["1cm","2.5cm"],

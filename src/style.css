@@ -37,6 +37,10 @@ body{
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+button.selected{
+  background-color: lightgray;
+}
+
 .flex-container{
   display: flex;
 }
