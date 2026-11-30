@@ -383,3 +383,21 @@ table{
 .wertetabelle th,.wertetabelle td{
   min-width: 4ex;
 }
+.ref-material{
+  text-decoration: none;
+  color: inherit;
+  font-weight: bold;
+}
+
+.erwartungshorizont th, .erwartungshorizont td{
+  border: 1pt solid black;
+}
+
+.erwartungshorizont table{
+  width: 100%;
+}
+
+.eh-abschluss{
+  font-weight: bold;
+
+}

@@ -8,7 +8,10 @@ import box from "../ab-components/box";
 import codebox from "../ab-components/codebox";
 import daneben from "../ab-components/daneben";
 import def from "../ab-components/def";
-import formel from "../ab-components/formel-not-used";
+import ehAbschluss from "../ab-components/eh-abschluss";
+import ehAufgabe from "../ab-components/eh-aufgabe";
+import ehZeile from "../ab-components/eh-zeile";
+import erwartungshorizont from "../ab-components/erwartungshorizont";
 import fragment from "../ab-components/fragment";
 import fusszeile from "../ab-components/fusszeile";
 import grafik from "../ab-components/grafik";
@@ -35,6 +38,7 @@ import punkt from "../ab-components/punkt";
 import punkte from "../ab-components/punkte";
 import punktspiegel from "../ab-components/punktspiegel";
 import rechts from "../ab-components/rechts";
+import refMaterial from "../ab-components/ref-material";
 import seite from "../ab-components/seite";
 import setup from "../ab-components/setup";
 import titel from "../ab-components/titel";
@@ -43,7 +47,7 @@ import weblink from "../ab-components/weblink";
 import zentriert from "../ab-components/zentriert";
 
 let SpecialTags={
-  arbeitsblatt, aufgabe, abc, grafik, karopapier, kreis, seite, ksystem, bild, fusszeile, box, abstand, kopfzeile, punkte, punkt, loop, "if": ifelse, setup, titel, "mathe-trainer": matheTrainer, fragment, weblink, hessenkasten, daneben, zentriert, punkt, kurve, pfeil, "titel-klausur": titelKlausur, punktspiegel, notenspiegel, achse, linien, rechts, jframe, jlabel, jbutton, jtextfield, jpanel, material, jprompt, codebox, def
+  arbeitsblatt, aufgabe, abc, grafik, karopapier, kreis, seite, ksystem, bild, fusszeile, box, abstand, kopfzeile, punkte, punkt, loop, "if": ifelse, setup, titel, "mathe-trainer": matheTrainer, fragment, weblink, hessenkasten, daneben, zentriert, punkt, kurve, pfeil, "titel-klausur": titelKlausur, punktspiegel, notenspiegel, achse, linien, rechts, jframe, jlabel, jbutton, jtextfield, jpanel, material, jprompt, codebox, def, "ref-material": refMaterial, erwartungshorizont, "eh-aufgabe": ehAufgabe, "eh-zeile": ehZeile, "eh-abschluss": ehAbschluss
 };
 let IgnoreTags={
   "elseif": true, "else": true
@@ -91,6 +95,7 @@ export default function createFullHtmlCode(ab,code,tree){
       punkte: 0,
       material: 0
     },
+    references: [],
     templates: {
       "kopfzeile-links": null,
       "kopfzeile-rechts": null,
@@ -189,10 +194,23 @@ function parseVariable(text,start){
     start++;
   }
   return w;
+}
+  
+function replaceReferences(ref){
+  let els=document.querySelectorAll("[data-reference="+ref.name+"]");
+  for(let i=0;i<els.length;i++){
+    let el=els[i];
+    el.textContent=ref.type+" "+ref.number;
+    el.href="#ref-"+ref.name;
+  }
 }`;
 
   for(let i=0;i<scope.interpolates.length;i++){
     newCode+=`replaceInterpolate(${i},"${scope.interpolates[i]}");`;
+  }
+  for(let i=0;i<scope.references.length;i++){
+    let ref=scope.references[i];
+    newCode+=`\nreplaceReferences(${JSON.stringify(ref)});`
   }
   newCode+=`setTimeout(()=>{
     let formulas=document.getElementsByTagName("formel");
@@ -460,6 +478,21 @@ export function getFromScope(scope,key){
     }
   }
   return undefined;
+}
+
+export function addReferenceToScope(scope,name,type,number){
+  scope.references.push({
+    name: name.toLowerCase(), type, number
+  });
+}
+
+export function getReferenceFromScope(scope,name){
+  name=name.toLowerCase();
+  for(let i=0;i<scope.references.length;i++){
+    let r=scope.references[i];
+    if(r.name===name) return r;
+  }
+  return null;
 }
 
 export function interpolateText(text,scope){

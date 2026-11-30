@@ -1,6 +1,7 @@
 <template>
   <div class="screen">
     <MenuBar
+      :show-preview="showPreview"
       :abs="abs"
       @new-ab="$refs.newAB.open()"
       @save="$root.saveAB(currentAB)"
@@ -13,9 +14,10 @@
       @fragments="$refs.fragmentManager.open()"
       @help="$refs.help.toggle()"
       @prettify="prettifyAB()"
+      @toggle-preview="showPreview=!showPreview"
     />
     <Tabs :abs="abs" :selected-index="currentABIndex" @change-tab="selectAB"/>
-    <div class="flex-1" style="position: relative; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden">
+    <div class="flex-1" :style="{'grid-template-columns': showPreview? '1fr 1fr' : '1fr 0cm'}" style="position: relative; display: grid; overflow: hidden">
       <template v-for="(ab, i) in abs">
         <CodemirrorEditor 
           ref="codemirrorEditor" 
@@ -70,7 +72,8 @@ export default{
   data(){
     return {
       currentABIndex: 0,
-      myHtml: myHtml
+      myHtml: myHtml,
+      showPreview: true
     }
   },  
   methods: {

@@ -1,4 +1,4 @@
-import { setInScope, getPropsPT, parseNode } from "../functions/createHtmlCode";
+import { setInScope, getPropsPT, parseNode, getFromScope } from "../functions/createHtmlCode";
 import kopfzeile from "./kopfzeile-alt";
 
 export default{
@@ -6,8 +6,11 @@ export default{
     
   },
   create(pt,scope){
-    scope.variables.seite++;
-    scope.endVariables.seite++;
+    let eh=getFromScope(scope,"erwartungshorizont");
+    if(!eh){
+      scope.variables.seite++;
+      scope.endVariables.seite++;
+    }
     let templates=["links","mitte","rechts"];
     let open=`<div class='papier'><div class="seite"><div class="kopfzeile">`;
     let template;
@@ -20,7 +23,16 @@ export default{
     }
     open+=`</div>`;
     open+=`<div class="seiteninhalt">`;
-    let close=`</div>`;
+    let close=``;
+    if(eh){
+      open+=`<table class="erwartungshorizont">
+      <thead>
+        <tr><th></th><th></th><th>I</th><th>II</th><th>III</th><th>&Sigma;</th></tr>
+      </thead>
+      <tbody>`;
+      close+=`</tbody></table>`;
+    }
+    close+=`</div>`;
     close+=`<div class="fusszeile">`;
     for(let i=0; i<templates.length;i++){
       template=scope.templates["fusszeile-"+templates[i]];

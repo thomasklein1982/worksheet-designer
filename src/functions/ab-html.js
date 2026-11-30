@@ -1,6 +1,6 @@
 import {html} from "@codemirror/lang-html"
 
-const textTags=["div","abc","abstand","bild","box","grafik","formel","titel","mathe-trainer","hessenkasten","daneben","zentriert", "titel-klausur","punktspiegel","notenspiegel","punkte"];
+const textTags=["div","abc","abstand","bild","box","grafik","formel","titel","mathe-trainer","hessenkasten","daneben","zentriert", "titel-klausur","punktspiegel","notenspiegel","punkte", "codebox"];
 const topTags=["fusszeile","kopfzeile","seite"];
 const graphicTags=["karopapier","kreis","ksystem","text","kurve","pfeil"];
 
@@ -259,6 +259,33 @@ const abHtml=html({
         //until: ["$.a>2"]
       },
       globalAttrs: false
+    },
+    codebox: {
+      attrs: {
+
+      },
+      globalAttrs: false
+    },
+    erwartungshorizont: {
+      attrs: {
+
+      },
+      globalAttrs: false,
+      children: ["seite"]
+    },
+    "eh-aufgabe": {
+      attrs: {
+        name: ["A1","A2","A3","A4"]
+      },
+      globalAttrs: false,
+      children: ["eh-zeile"]
+    },
+    "eh-zeile": {
+      attrs: {
+        punkte: ["1:0:0","0:1:0","0:0:1"]
+      },
+      globalAttrs: false,
+      children: textTags
     }
   }
 });

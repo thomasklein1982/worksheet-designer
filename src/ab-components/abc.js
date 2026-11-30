@@ -67,7 +67,7 @@ export default {
       else{
         z=before;
         if(zeichen==="a") z+=String.fromCodePoint(97+index);
-        else if(zeichen==="1") z+=index;
+        else if(zeichen==="1") z+=index+1;
         else if(zeichen==="A") z+=String.fromCodePoint(65+index);
         else z+=zeichen;
         z+=after;

@@ -3,6 +3,14 @@
     {
       "name": "Leeres AB",
       "content": "<setup papier=\"A4\"/>\n\n<seite>\n  <titel>Neues AB</titel>\n  \n  Text\n</seite>"
+    },
+    {
+      "name": "Klassenarbeit Sek 1",
+      "content": "<setup papier=\"A4\" aufgabe=\"A#aufgabe\"/>\n\n<seite>\n  <titel-klausur gruppe=\"6a\" zeit=\"45\" hilfsmittel=\"keine\">Titel der Arbeit</titel-klausur>\n  \n  Text\n  \n  <aufgabe punkte=\"4\">\n    Berechne.\n  </aufgabe>\n\n  <notenspiegel/>\n</seite>"
+    },
+    {
+      "name": "Klausur Oberstufe",
+      "content": "<setup papier=\"A4\" aufgabe=\"A#aufgabe\"/>\n\n<seite>\n  <titel-klausur gruppe=\"Mathe-GK\" zeit=\"90\" hilfsmittel=\"Wissenschaftlicher Taschenrechner, Operatorenliste\">Titel der Klausur</titel-klausur>\n  \n  Text\n  \n  <aufgabe punkte=\"4\">\n    Berechne.\n  </aufgabe>\n\n  <punktspiegel/>\n</seite>"
     }
   ]
 }

@@ -13,6 +13,7 @@
     <button @click="$emit('fragments')">Fragmente</button>
     <button @click="$root.settings">Einstellungen</button>
     <button @click="$emit('help')">Hilfe</button>
+    <button @click="$emit('togglePreview')">{{showPreview? 'Vorschau verbergen':'Vorschau anzeigen'}}</button>
     {{ $root.version }}
   </div>
 </template>
@@ -23,7 +24,8 @@ export default{
 
   },
   props: {
-    abs: Array
+    abs: Array,
+    showPreview: Boolean
   },
   computed: {
     isABOpen(){
