@@ -11,6 +11,10 @@
     {
       "name": "Klausur Oberstufe",
       "content": "<setup papier=\"A4\" aufgabe=\"A#aufgabe\"/>\n\n<seite>\n  <titel-klausur gruppe=\"Mathe-GK\" zeit=\"90\" hilfsmittel=\"Wissenschaftlicher Taschenrechner, Operatorenliste\">Titel der Klausur</titel-klausur>\n  \n  Text\n  \n  <aufgabe punkte=\"4\">\n    Berechne.\n  </aufgabe>\n\n  <punktspiegel/>\n</seite>"
+    },
+    {
+      "name": "Brief",
+      "content": "<setup papier=\"A4\"/>\n\n<brief-absender>Absender, Straße 17, 54321 Ort</brief-absender>\n<brief-anschrift-name>Empfänger</brief-anschrift-name>\n<brief-anschrift-strasse>Musterstraße 33</brief-anschrift-strasse>\n<brief-anschrift-ort>12345 Zielort</brief-anschrift-ort>\n<brief-anschrift-zusatz>Deutschland</brief-anschrift-zusatz>\n\n<brief-datum>10.12.2026</brief-datum>\n<brief-betreff>Betreff</brief-betreff>\n\n<seite brief>\n\n\n  Sehr geehrte Frau,<br/><br/>\n\n  bla bla bla<br/><br/>\n\n  Mit freundlichen Grüßen\n\n  Name.\n</seite>"
     }
   ]
 }
