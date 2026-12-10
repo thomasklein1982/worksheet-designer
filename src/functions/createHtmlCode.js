@@ -5,6 +5,13 @@ import arbeitsblatt from "../ab-components/arbeitsblatt";
 import aufgabe from "../ab-components/aufgabe";
 import bild from "../ab-components/bild";
 import box from "../ab-components/box";
+import briefAbsender from "../ab-components/brief-absender";
+import briefAnschriftName from "../ab-components/brief-anschrift-name";
+import briefAnschriftOrt from "../ab-components/brief-anschrift-ort";
+import briefAnschriftStrasse from "../ab-components/brief-anschrift-strasse";
+import briefAnschriftZusatz from "../ab-components/brief-anschrift-zusatz";
+import briefBetreff from "../ab-components/brief-betreff";
+import briefDatum from "../ab-components/brief-datum";
 import codebox from "../ab-components/codebox";
 import daneben from "../ab-components/daneben";
 import def from "../ab-components/def";
@@ -48,7 +55,7 @@ import weblink from "../ab-components/weblink";
 import zentriert from "../ab-components/zentriert";
 
 let SpecialTags={
-  arbeitsblatt, aufgabe, abc, grafik, karopapier, kreis, seite, ksystem, bild, fusszeile, box, abstand, kopfzeile, punkte, punkt, loop, "if": ifelse, setup, titel, "mathe-trainer": matheTrainer, fragment, weblink, hessenkasten, daneben, zentriert, punkt, kurve, pfeil, "titel-klausur": titelKlausur, punktspiegel, notenspiegel, achse, linien, rechts, jframe, jlabel, jbutton, jtextfield, jpanel, material, jprompt, codebox, def, "ref-material": refMaterial, erwartungshorizont, "eh-aufgabe": ehAufgabe, "eh-zeile": ehZeile, "eh-abschluss": ehAbschluss, struktogramm
+  arbeitsblatt, aufgabe, abc, grafik, karopapier, kreis, seite, ksystem, bild, fusszeile, box, abstand, kopfzeile, punkte, punkt, loop, "if": ifelse, setup, titel, "mathe-trainer": matheTrainer, fragment, weblink, hessenkasten, daneben, zentriert, punkt, kurve, pfeil, "titel-klausur": titelKlausur, punktspiegel, notenspiegel, achse, linien, rechts, jframe, jlabel, jbutton, jtextfield, jpanel, material, jprompt, codebox, def, "ref-material": refMaterial, erwartungshorizont, "eh-aufgabe": ehAufgabe, "eh-zeile": ehZeile, "eh-abschluss": ehAbschluss, struktogramm, "brief-absender": briefAbsender, "brief-anschrift-name": briefAnschriftName, "brief-anschrift-ort": briefAnschriftOrt, "brief-anschrift-strasse": briefAnschriftStrasse, "brief-anschrift-zusatz": briefAnschriftZusatz, "brief-datum": briefDatum, "brief-betreff": briefBetreff
 };
 let IgnoreTags={
   "elseif": true, "else": true
@@ -104,6 +111,13 @@ export default function createFullHtmlCode(ab,code,tree){
       "fusszeile-links": null,
       "fusszeile-rechts": null,
       "fusszeile-mitte": null,
+      "brief-absender": null,
+      "brief-anschrift-name": null,
+      "brief-anschrift-strasse": null,
+      "brief-anschrift-ort": null,
+      "brief-anschrift-zusatz": null,
+      "brief-datum": null,
+      "brief-betreff": null,
     },
     setup: {
       aufgabe: null
@@ -280,8 +294,9 @@ export function parseNode(code,node,scope,forceTemplateRendering){
     }else if(name in SpecialTags){
       let st=SpecialTags[name];
       if(st.isTemplate && !forceTemplateRendering){
-        let name=st.createFromHtml(tag,code,scope,true);
-        scope.templates[name]={
+        let tname;
+        tname=st.createFromHtml(tag,code,scope,true);
+        scope.templates[tname]={
           node: tag, code: code
         };
         goOn=false;

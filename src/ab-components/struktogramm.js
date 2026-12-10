@@ -4,17 +4,24 @@ export default {
   props: {
     hoehe: {
       type: Number,
-      default: 0.5
+      default: 0.7
     },
+    breite: String,
+    style: String,
     faktor: {
       type: Number,
       default: 3
     }
   },
-  create(code,hoehe,faktor,pt,scope){
+  create(code,hoehe,faktor, breite, style,pt,scope){
+    if(!style) style="";
+    if(breite){
+      style="width: "+breite+";"+style;
+    }
+    style='style="'+style+'"';
     let ast=createAST(code);
     console.log(ast);
-    let open=`<div class="struktogramm" ${pt}>`;
+    let open=`<div class="struktogramm" ${style} ${pt}>`;
     open+=astToHTML(ast,hoehe,faktor);
     open+="<div style='display: none'>";
     let close="</div></div>";
@@ -23,16 +30,16 @@ export default {
   createFromHtml(node,code,scope){
     let content=getTagContentAsString(node,code);
     let {props,pt}=getPropsPT(node,code,this.props,scope);
-    return this.create(content,props.hoehe,props.faktor, pt,scope);
+    return this.create(content,props.hoehe,props.faktor,props.breite, props.style, pt,scope);
   }
 }
 
 function astToHTML(ast, height, faktor){
   let t="";
   if(!ast) return t;
-  let style="style='height: "+height+"cm'";
   for(let i=0;i<ast.length;i++){
     let a=ast[i];
+    let style=`style="line-height: ${height/2}cm; height: ${height}cm"`;
     if(a.type==="normal"){
       t+=`<div class="struktogramm-block" ${style}>${a.text}</div>`;
     }else if(a.type==="return"){
@@ -69,10 +76,10 @@ function astToHTML(ast, height, faktor){
           bodyGridStyle+="1fr 1fr";
         }
       }
-      t+=`<div class="struktogramm-ifelse-header" style="${headerGridStyle}">
-        <div class="line diagonal-down"></div>
-        <div class="line diagonal-up"></div>
-        <div class="struktogramm-ifelse-condition" >
+      t+=`<div class="struktogramm-ifelse-header" style="${headerGridStyle}; height: ${height}cm;">
+        <div class="line diagonal-down" style="height: ${height}cm"></div>
+        <div class="line diagonal-up" style="height: ${height}cm"></div>
+        <div class="struktogramm-ifelse-condition" style="height: ${height}cm; line-height: ${height/2}cm;">
           ${a.condition}
         </div>
         <div class="struktogramm-ifelse-header-yes">

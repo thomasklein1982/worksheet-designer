@@ -3,9 +3,12 @@ import kopfzeile from "./kopfzeile-alt";
 
 export default{
   props: {
-    
+    brief: {
+      type: Boolean,
+      default: false
+    }
   },
-  create(pt,scope){
+  create(brief,pt,scope){
     let eh=getFromScope(scope,"erwartungshorizont");
     if(!eh){
       scope.variables.seite++;
@@ -23,6 +26,29 @@ export default{
     }
     open+=`</div>`;
     open+=`<div class="seiteninhalt">`;
+    if(brief){
+      open+=`<div class="brief-anschriftfeld">`;
+      let templates=["absender","anschrift-name","anschrift-strasse","anschrift-ort","anschrift-zusatz"];
+      for(let i=0;i<templates.length;i++){
+        template=scope.templates["brief-"+templates[i]];
+        if(template){
+          let code=parseNode(template.code,template.node,scope,true);
+          open+=code;
+        }
+      }
+      open+=`</div>`;
+      open+=`<div class="faltmarke-1"></div>`;
+      open+=`<div class="faltmarke-2"></div>`;
+      open+=`<div class="brief-abstand-dummy"></div>`;
+      templates=["datum","betreff"];
+      for(let i=0;i<templates.length;i++){
+        template=scope.templates["brief-"+templates[i]];
+        if(template){
+          let code=parseNode(template.code,template.node,scope,true);
+          open+=code;
+        }
+      }
+    }
     let close=``;
     if(eh){
       open+=`<table class="erwartungshorizont">
@@ -48,6 +74,6 @@ export default{
   },
   createFromHtml(node,nodeCode,scope){
     let {props,pt}=getPropsPT(node,nodeCode,this.props,scope);
-    return this.create(pt,scope);
+    return this.create(props.brief,pt,scope);
   }
 }
