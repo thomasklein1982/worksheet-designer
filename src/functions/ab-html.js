@@ -2,7 +2,7 @@ import {html} from "@codemirror/lang-html"
 
 const textTags=["div","abc","abstand","bild","box","grafik","formel","titel","mathe-trainer","hessenkasten","daneben","zentriert", "titel-klausur","punktspiegel","notenspiegel","punkte", "codebox"];
 const topTags=["fusszeile","kopfzeile","seite"];
-const graphicTags=["karopapier","kreis","ksystem","text","kurve","pfeil"];
+const graphicTags=["karopapier","kreis","ksystem","text","kurve","pfeil","text"];
 
 const abHtml=html({
   selfClosingTags: true,
@@ -79,6 +79,13 @@ const abHtml=html({
       },
       globalAttrs: false,
       children: graphicTags
+    },
+    text: {
+      attrs: {
+        x: ["0"],
+        y: ["0"],
+      },
+      globalAttrs: false,
     },
     setup: {
       attrs: {

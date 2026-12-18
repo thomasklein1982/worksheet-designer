@@ -7,10 +7,9 @@ export default {
     punkte: String
   },
   create(papier, aufgabe,punkte,pt,scope){
-    if(papier){
-      let w=21;
-      let h=29.7;
-      
+    let w=21;
+    let h=29.7;
+    if(papier){  
       papier=papier.toLowerCase();
       let parts=papier.split("x");
       if(parts.length===2){
@@ -34,6 +33,9 @@ export default {
       }
       app.setupData.width=w;
       app.setupData.height=h;
+    }
+    scope.setup.papier={
+      breite: w, hoehe: h
     }
     if(aufgabe!==undefined){
       scope.setup.aufgabe=aufgabe;

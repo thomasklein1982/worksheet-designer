@@ -31,6 +31,7 @@ import jpanel from "../ab-components/jpanel";
 import jprompt from "../ab-components/jprompt";
 import jtextfield from "../ab-components/jtextfield";
 import karopapier from "../ab-components/karopapier";
+import karten from "../ab-components/karten";
 import kopfzeile from "../ab-components/kopfzeile";
 import kreis from "../ab-components/kreis";
 import ksystem from "../ab-components/ksystem";
@@ -49,13 +50,14 @@ import refMaterial from "../ab-components/ref-material";
 import seite from "../ab-components/seite";
 import setup from "../ab-components/setup";
 import struktogramm from "../ab-components/struktogramm";
+import text from "../ab-components/text";
 import titel from "../ab-components/titel";
 import titelKlausur from "../ab-components/titel-klausur";
 import weblink from "../ab-components/weblink";
 import zentriert from "../ab-components/zentriert";
 
 let SpecialTags={
-  arbeitsblatt, aufgabe, abc, grafik, karopapier, kreis, seite, ksystem, bild, fusszeile, box, abstand, kopfzeile, punkte, punkt, loop, "if": ifelse, setup, titel, "mathe-trainer": matheTrainer, fragment, weblink, hessenkasten, daneben, zentriert, punkt, kurve, pfeil, "titel-klausur": titelKlausur, punktspiegel, notenspiegel, achse, linien, rechts, jframe, jlabel, jbutton, jtextfield, jpanel, material, jprompt, codebox, def, "ref-material": refMaterial, erwartungshorizont, "eh-aufgabe": ehAufgabe, "eh-zeile": ehZeile, "eh-abschluss": ehAbschluss, struktogramm, "brief-absender": briefAbsender, "brief-anschrift-name": briefAnschriftName, "brief-anschrift-ort": briefAnschriftOrt, "brief-anschrift-strasse": briefAnschriftStrasse, "brief-anschrift-zusatz": briefAnschriftZusatz, "brief-datum": briefDatum, "brief-betreff": briefBetreff
+  arbeitsblatt, aufgabe, abc, grafik, karopapier, kreis, seite, ksystem, bild, fusszeile, box, abstand, kopfzeile, punkte, punkt, loop, "if": ifelse, setup, titel, "mathe-trainer": matheTrainer, fragment, weblink, hessenkasten, daneben, zentriert, punkt, kurve, pfeil, "titel-klausur": titelKlausur, punktspiegel, notenspiegel, achse, linien, rechts, jframe, jlabel, jbutton, jtextfield, jpanel, material, jprompt, codebox, def, "ref-material": refMaterial, erwartungshorizont, "eh-aufgabe": ehAufgabe, "eh-zeile": ehZeile, "eh-abschluss": ehAbschluss, struktogramm, "brief-absender": briefAbsender, "brief-anschrift-name": briefAnschriftName, "brief-anschrift-ort": briefAnschriftOrt, "brief-anschrift-strasse": briefAnschriftStrasse, "brief-anschrift-zusatz": briefAnschriftZusatz, "brief-datum": briefDatum, "brief-betreff": briefBetreff, text, karten
 };
 let IgnoreTags={
   "elseif": true, "else": true
@@ -617,6 +619,12 @@ export function getPropsPT(elementNode,code,props,scope){
       }
     }
     res.props[a]=v;
+  }
+  if("class" in attrs){
+    res.props.clazz=attrs["clazz"];
+    delete attrs["clazz"];
+  }else{
+    res.props.clazz="";
   }
   for(let a in attrs){
     let v=attrs[a];

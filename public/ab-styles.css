@@ -573,3 +573,12 @@ table{
 .brief-abstand-dummy{
   margin-bottom: 70mm;
 }
+
+.text{
+  font-size: 1px;
+  transform: scaleY(-1);
+  fill: black;
+  stroke: none;
+  alignment-baseline: central;
+  text-anchor: middle;
+}
